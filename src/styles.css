@@ -1,0 +1,87 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Improve vertical alignment for story icons/images */
+.char {
+  vertical-align: middle;
+  display: inline-block;
+}
+/* Ensure icons, emoji, and SVGs are vertically aligned in text */
+img.icon, .emoji, svg {
+  vertical-align: middle;
+  display: inline-block;
+  height: 1em;
+}
+
+.inline-img {
+  vertical-align: middle; /* or baseline, text-top, text-bottom */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* .storybook-page-break {
+          page-break-after: always;
+          break-after: page;
+        } */
+
+.leftc {
+  /* min-height: 1020px; for A4 */
+  background-color: #fff;
+  /* background-color: rgb(255, 252, 244); */
+  /* background-image: url("./static/bg.jpg"); */
+  /* background-blend-mode: lighten; */
+  padding: 3em 4em;
+}
+
+.leftc p {
+  text-align: justify;
+  font-size: 1.5rem;
+}
+
+.img {
+  width: 200px;
+  height: 200px;
+  background-color: rgb(222, 206, 162);
+  background-image: url("./static/elephants.jpeg");
+  background-blend-mode: hard-light;
+  background-size: cover;
+  margin: 3em auto;
+}
+
+.bg-1 {
+  background-image: url('./static/2/bg2.jpeg');
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.char {
+  display: inline-block;
+  vertical-align: middle;
+  width: 64px;
+  mix-blend-mode: multiply;
+}
+
+.charbig {
+  width: 96px;
+}
+
+.svg-clipped {
+  -webkit-clip-path: url(#svgPath);
+  clip-path: url(#svgPath);
+  margin: auto;
+}
+
+.svg-clip1 {
+  -webkit-clip-path: url(#svgPath1);
+  clip-path: url(#svgPath1);
+  margin: auto;
+}

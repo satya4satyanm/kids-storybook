@@ -1,0 +1,10 @@
+/* Print styles for PDF export */
+@media print {
+  .add-page-btn, .add-page-btn * {
+    display: none !important;
+  }
+  .storybook-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}

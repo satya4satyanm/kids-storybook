@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storybook AI Extension</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="header">
+  <h1>📚 Storybook AI</h1>
+      <p class="subtitle">Perchance Integration</p>
+    </div>
+
+    <!-- Connection Status -->
+    <div class="status-section">
+      <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot"></div>
+        <span id="statusText">Not Connected</span>
+      </div>
+    </div>
+
+    <!-- Project Selection -->
+    <div class="section">
+      <label class="section-label">Active Project</label>
+      <select id="projectSelect" class="project-select">
+        <option value="">Select a project...</option>
+      </select>
+      <button id="refreshProjects" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M13.5 2.5C12.1 1.1 10.2 0.3 8 0.3C3.6 0.3 0 3.9 0 8.3s3.6 8 8 8c3.7 0 6.8-2.5 7.7-6h-2.1c-0.8 2.3-3 4-5.6 4-3.3 0-6-2.7-6-6s2.7-6 6-6c1.7 0 3.1 0.7 4.2 1.8L9.5 6.8h6v-6l-2 2z"/>
+        </svg>
+        Refresh
+      </button>
+    </div>
+
+    <!-- New Project -->
+    <div class="section">
+      <label class="section-label">Create New Project</label>
+      <input 
+        type="text" 
+        id="newProjectName" 
+        class="input" 
+        placeholder="Enter project name..."
+      />
+      <button id="createProject" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0v16M0 8h16" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Create Project
+      </button>
+    </div>
+
+    <!-- Save Location Settings -->
+    <div class="section">
+      <label class="section-label">Save Location</label>
+      <div class="save-location-options">
+        <label class="radio-option">
+          <input type="radio" name="saveLocation" value="app" checked>
+          <span>📱 Save to App (localhost)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="saveLocation" value="download">
+          <span>💾 Download to Folder</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="saveLocation" value="url">
+          <span>🌐 Upload to URL</span>
+        </label>
+      </div>
+      
+      <!-- Download Folder Setting -->
+      <div id="folderSettings" class="subsection" style="display: none;">
+        <input 
+          type="text" 
+          id="downloadFolder" 
+          class="input" 
+          placeholder="Default downloads folder"
+          readonly
+        />
+        <p class="hint">Images will be saved to your browser's download folder</p>
+      </div>
+      
+      <!-- URL Setting -->
+      <div id="urlSettings" class="subsection" style="display: none;">
+        <input 
+          type="url" 
+          id="uploadUrl" 
+          class="input" 
+          placeholder="https://your-server.com/upload"
+        />
+        <button id="testUrl" class="btn-secondary">Test Connection</button>
+        <p class="hint">Provide an endpoint that accepts POST requests with image data</p>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section">
+      <label class="section-label">Quick Actions</label>
+      <button id="openApp" class="btn-secondary full-width">
+  🚀 Open Storybook AI App
+      </button>
+      <button id="viewAssets" class="btn-secondary full-width">
+        🖼️ View Saved Assets
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section" id="stats">
+      <div class="stat">
+        <div class="stat-value" id="imageCount">0</div>
+        <div class="stat-label">Images Saved</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="projectCount">0</div>
+        <div class="stat-label">Projects</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <a href="#" id="settingsLink">Settings</a>
+      <span class="divider">•</span>
+      <a href="#" id="helpLink">Help</a>
+      <span class="divider">•</span>
+      <span class="version">v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

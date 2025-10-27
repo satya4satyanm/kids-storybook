@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Perchance ImageGen",
+  "version": "1.1.0",
+  "description": "Save Perchance AI images to app, folder, or custom URL. Supports iframe generators.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://perchance.org/*",
+    "https://image-generation.perchance.org/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://perchance.org/*"
+      ],
+      "js": [
+        "content-scripts/perchance-injector.js"
+      ],
+      "css": [
+        "content-scripts/styles.css"
+      ],
+      "run_at": "document_end",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://image-generation.perchance.org/*"
+      ],
+      "js": [
+        "content-scripts/iframe-handler.js"
+      ],
+      "css": [
+        "content-scripts/styles.css"
+      ],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg",
+      "128": "icons/icon128.svg"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*"
+      ],
+      "matches": [
+        "https://perchance.org/*"
+      ]
+    }
+  ]
+}
